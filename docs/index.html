@@ -548,6 +548,7 @@
     </div>
 
     <div class="container">
+        <p style="margin: 0 0 12px; font-size: 12px; color: var(--color-text-secondary);">Demo data: the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</p>
         <div class="tabs">
             <button class="tab active" onclick="switchTab('dashboard')">📊 Dashboard</button>
             <button class="tab" onclick="switchTab('certstream')">🔐 CertStream Monitor</button>
@@ -614,7 +615,7 @@
                 </p>
                 <div class="input-group">
                     <label>Keywords to Monitor (comma-separated)</label>
-                    <input type="text" id="certstreamKeywords" placeholder="kuwait, nbk, kfh, boubyan, gulf, الكويت, بنك" value="kuwait, nbk, kfh, boubyan, gulf, الكويت, بنك">
+                    <input type="text" id="certstreamKeywords" placeholder="kuwait, demobank-a, demobank-b, demobank-c, gulf, الكويت, بنك" value="kuwait, demobank-a, demobank-b, demobank-c, gulf, الكويت, بنك">
                 </div>
                 <div class="input-group">
                     <label>Threat Score Threshold</label>
@@ -852,11 +853,11 @@
 
         function simulateCertstream(keywords, threshold) {
             const suspiciousDomains = [
-                'nbk-secure-login', 'kfh-verify-account', 'boubyan-bank-online',
-                'gulf-bank-portal', 'kuwait-airways-booking', 'moi-gov-portal',
-                'citra-gov-verify', 'kuwait-university-login', 'zain-kw-offers',
-                'ooredoo-kuwait-bill', 'stc-kuwait-payment', 'الكويت-بنك',
-                'بنك-الخليج-login', 'وزارة-الداخلية', 'kuwait-oil-company'
+                'demobank-a-secure-login', 'demobank-b-verify-account', 'demobank-c-bank-online',
+                'demobank-d-portal', 'demoair-a-booking', 'moi-gov-portal',
+                'citra-gov-verify', 'kuwait-university-login', 'demotel-a-offers',
+                'demotel-b-bill', 'demotel-c-payment', 'الكويت-بنك',
+                'البنك-التجريبي-د-login', 'وزارة-الداخلية', 'demoenergy-a'
             ];
             
             const tlds = ['.com', '.net', '.org', '.info', '.xyz', '.online', '.site', '.club', '.top'];
@@ -1053,9 +1054,9 @@
                 ip: ip,
                 country: 'Kuwait',
                 city: 'Kuwait City',
-                isp: 'Kuwait Telecommunications Company',
-                asn: 'AS9318',
-                organization: 'Ooredoo Kuwait',
+                isp: 'Demo Telecom C',
+                asn: 'AS64500',
+                organization: 'Demo Telecom B',
                 type: 'Residential',
                 threat: Math.random() > 0.7,
                 vpn: Math.random() > 0.8,
