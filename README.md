@@ -95,6 +95,6 @@ The [About page](https://siteq8.github.io/osint/about/) shows where each of thes
 </div>
 <!-- /about -->
 
-## License
+## Licence
 
 MIT, see [LICENSE](LICENSE).

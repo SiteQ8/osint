@@ -87,7 +87,7 @@ input { width: 100%; }
 .names button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; width: 100%; min-height: 66px; padding: 10px 24px; border: 0; background: none; text-align: left; }
 .names button:hover { background: var(--ground); }
 .names b { font: 600 .9375rem/1.45 var(--mono); overflow-wrap: anywhere; }
-bdi:lang(ar) { font-family: var(--sans); }
+bdi:lang(ar) { font-family: var(--sans); line-height: 1.85; }
 .names .n { grid-row: 1; grid-column: 2; font-weight: 600; font-size: 1.125rem; line-height: 1.3; text-align: right; font-variant-numeric: tabular-nums; }
 .names small { color: var(--soft); font-size: .875rem; }
 .names small + small { text-align: right; }
@@ -131,6 +131,7 @@ td .go { display: inline; padding: 0; border: 0; background: none; color: var(--
 .log li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 16px; padding: 10px 24px; border-bottom: 1px solid var(--line); font-size: .9375rem; overflow-wrap: anywhere; }
 .log li:last-child { border-bottom: 0; }
 .log time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.log .all { grid-column: 1 / -1; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
 .points { display: grid; gap: 12px; margin-top: 18px; }
 .points li { padding-top: 12px; border-top: 1px solid var(--line); }
@@ -168,6 +169,7 @@ pre + p, .points + p { margin-top: 14px; }
   .tools select { width: 100%; }
   .log li { padding-inline: 16px; grid-template-columns: 5.5em minmax(0, 1fr); gap: 10px; }
   .pair { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -219,7 +221,7 @@ pre + p, .points + p { margin-top: 14px; }
           <div class="trail" id="trail" role="tablist" aria-label="Records of this name"></div>
           <div class="sheet" id="sheet" role="tabpanel" tabindex="-1">
             <table>
-              <thead><tr><th scope="col">Asked</th><th scope="col">Answer</th><th scope="col">Where it comes from</th></tr></thead>
+              <thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Where it comes from</th></tr></thead>
               <tbody id="rows"></tbody>
             </table>
             <div class="read"><h3>How to read it</h3><p id="read"></p></div>
@@ -411,7 +413,7 @@ pre + p, .points + p { margin-top: 14px; }
       read: function (d) {
         var n = sameHost(d).length;
         if (d.host === 'c') return 'This is a home connection, so the site may be running on a device whose owner knows nothing about it. Treat the owner as a victim until the facts say otherwise.';
-        if (d.host === 'd') return 'Two small clubs can share a server for years. A shared address matters when the names on it are young and imitate the same kind of company.';
+        if (d.host === 'd') return 'Small sites can share a server for years. A shared address matters when the names on it are young and imitate the same kind of company.';
         return spell(n) + (n === 1 ? ' more name' : ' more names') + ' in the sample ' + (n === 1 ? 'answers' : 'answer') + ' from the same address. Read them as one campaign, and one report to the operator can close them together.';
       }
     },
@@ -457,7 +459,7 @@ pre + p, .points + p { margin-top: 14px; }
       box.appendChild(li);
     });
     $('none').hidden = list.length > 0;
-    $('kept').textContent = list.length + ' of ' + arrived.length + ' names kept, highest score first';
+    $('kept').textContent = list.length ? list.length + ' of ' + arrived.length + ' names kept, highest score first' : 'None of the ' + arrived.length + ' names kept';
   }
   function drawRecord() {
     var d = chosen, l = level(d.score);
@@ -588,8 +590,7 @@ pre + p, .points + p { margin-top: 14px; }
     });
     if (!list.length) {
       var li = el('li');
-      li.appendChild(el('span'));
-      li.appendChild(el('span', '', lines.length ? 'No line matches.' : 'The log is empty.'));
+      li.appendChild(el('span', 'all', lines.length ? 'No line matches.' : 'The log is empty.'));
       box.appendChild(li);
     }
   }
@@ -630,7 +631,7 @@ pre + p, .points + p { margin-top: 14px; }
   <div class="sq-card">
     <p class="sq-n"></p>
     <div aria-live="polite">
-      <div class="sq-step" data-at="#watch" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ما تراقبه</span><span data-l="en" lang="en" dir="ltr">What to watch for</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب الكلمات التي تبحث عنها وأقل درجة تستحق النظر، ثم اضغط الزر لتصل أسماء جديدة.</span><span data-l="en" lang="en" dir="ltr">Type the words you are after and the lowest score worth keeping, then press the button and more names arrive.</span></p></div>
+      <div class="sq-step" data-at="#watch" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ما تراقبه</span><span data-l="en" lang="en" dir="ltr">What to watch for</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب الكلمات التي تبحث عنها واختر أقل درجة تستحق النظر، ثم اضغط الزر لتصل أسماء جديدة.</span><span data-l="en" lang="en" dir="ltr">Type the words you are after and choose the lowest score worth keeping. Press the button and more names arrive.</span></p></div>
       <div class="sq-step" data-at="#names" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الأسماء</span><span data-l="en" lang="en" dir="ltr">The names</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر اسما من القائمة، فهي مرتبة من الأعلى درجة إلى الأقل.</span><span data-l="en" lang="en" dir="ltr">Choose a name. The highest score comes first.</span></p></div>
       <div class="sq-step" data-at="#trail" hidden><h2><span data-l="ar" lang="ar" dir="rtl">سجلاته الأربعة</span><span data-l="en" lang="en" dir="ltr">Its four records</span></h2><p><span data-l="ar" lang="ar" dir="rtl">افتح الشهادة ثم النطاق ثم العنوان ثم البريد، وعلى كل زر أهم ما في سجله.</span><span data-l="en" lang="en" dir="ltr">Open the certificate, the domain, the address and the mailbox in turn. Each button already shows the main answer.</span></p></div>
       <div class="sq-step" data-at="#sheet" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الجواب ومصدره</span><span data-l="en" lang="en" dir="ltr">The answer and its source</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اقرأ السؤال ثم الجواب ثم المصدر الذي جاء منه، وتحت الجدول شرح قصير لما تعنيه الأجوبة.</span><span data-l="en" lang="en" dir="ltr">Read the question, the answer and the source it came from. Under the table is how an analyst would read it.</span></p></div>
