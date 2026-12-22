@@ -60,11 +60,11 @@ Gather information about people and organisations only for lawful, defensive wor
 
 OSINT is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Public records change, and a domain registration now usually hides who holds the name. A change like that goes into the tables here first, and the book’s account of reconnaissance follows. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A domain registration now usually hides who holds the name. Every change like that in the public records shows in the tables here, and tells the book what an outsider can still find out. It adds:
 
 - What the public records say about a suspicious name, and which of them answers each question (chapter 2, Threat Actors and Landmark Incidents)
 - One shared address that leads to the other names of a campaign (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- An exercise: ask the same records about your own organisation, and see what an outsider sees (chapter 20, Offensive Security and Assurance)
+- An exercise: ask the same records about your own organisation, and look at it with a stranger’s eyes (chapter 20, Offensive Security and Assurance)
 
 The [About page](https://siteq8.github.io/osint/about/) shows where each of these lands in the book.
 
@@ -82,10 +82,10 @@ The [About page](https://siteq8.github.io/osint/about/) shows where each of thes
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-السجلات العلنية تتغير، فتسجيل النطاق اليوم يحجب في الغالب اسم صاحبه، وكل تغير مثله يدخل جداول الأداة أولا ثم يعدل عليه شرح الكتاب لمرحلة الاستطلاع.
+تسجيل النطاق اليوم يحجب في الغالب اسم صاحبه، وكل تغير مثله في السجلات العلنية يظهر في جداول الأداة وفي شرح الكتاب لمرحلة الاستطلاع.
 
 - ما تقوله السجلات العلنية عن اسم مشبوه، وأي سجل منها يجيب عن كل سؤال (الفصل 2، التهديدات والمهاجمون)
-- تمرين يسأل فيه القارئ السجلات نفسها عن اسم جهته، ليعرف ما يراه الغريب منها (الفصل 2، التهديدات والمهاجمون)
+- تمرين يسأل فيه القارئ السجلات نفسها عن اسم جهته، فينظر إليها بعين الغريب (الفصل 2، التهديدات والمهاجمون)
 - عنوان واحد يقود إلى بقية أسماء الحملة (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 
 في [صفحة عن الأداة](https://siteq8.github.io/osint/about/ar/) موضع كل إضافة من فصول الكتاب.
