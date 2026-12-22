@@ -1,1247 +1,649 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSINT - Threat Intelligence Platform</title>
-    <style>
-        :root {
-            --color-white: rgba(255, 255, 255, 1);
-            --color-black: rgba(0, 0, 0, 1);
-            --color-cream-50: rgba(252, 252, 249, 1);
-            --color-cream-100: rgba(255, 255, 253, 1);
-            --color-gray-200: rgba(245, 245, 245, 1);
-            --color-gray-300: rgba(167, 169, 169, 1);
-            --color-gray-400: rgba(119, 124, 124, 1);
-            --color-slate-500: rgba(98, 108, 113, 1);
-            --color-brown-600: rgba(94, 82, 64, 1);
-            --color-charcoal-700: rgba(31, 33, 33, 1);
-            --color-charcoal-800: rgba(38, 40, 40, 1);
-            --color-slate-900: rgba(19, 52, 59, 1);
-            --color-teal-300: rgba(50, 184, 198, 1);
-            --color-teal-400: rgba(45, 166, 178, 1);
-            --color-teal-500: rgba(33, 128, 141, 1);
-            --color-teal-600: rgba(29, 116, 128, 1);
-            --color-teal-700: rgba(26, 104, 115, 1);
-            --color-red-400: rgba(255, 84, 89, 1);
-            --color-red-500: rgba(192, 21, 47, 1);
-            --color-orange-400: rgba(230, 129, 97, 1);
-            --color-orange-500: rgba(168, 75, 47, 1);
-            --color-brown-600-rgb: 94, 82, 64;
-            --color-teal-500-rgb: 33, 128, 141;
-            --color-slate-900-rgb: 19, 52, 59;
-            --color-red-500-rgb: 192, 21, 47;
-            --color-red-400-rgb: 255, 84, 89;
-            --color-orange-500-rgb: 168, 75, 47;
-            --color-background: var(--color-cream-50);
-            --color-surface: var(--color-cream-100);
-            --color-text: var(--color-slate-900);
-            --color-text-secondary: var(--color-slate-500);
-            --color-primary: var(--color-teal-500);
-            --color-primary-hover: var(--color-teal-600);
-            --color-primary-active: var(--color-teal-700);
-            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
-            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
-            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
-            --color-btn-primary-text: var(--color-cream-50);
-            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
-            --color-error: var(--color-red-500);
-            --color-success: var(--color-teal-500);
-            --color-warning: var(--color-orange-500);
-            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
-            --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --font-family-mono: 'Courier New', monospace;
-            --radius-base: 8px;
-            --radius-lg: 12px;
-            --space-8: 8px;
-            --space-12: 12px;
-            --space-16: 16px;
-            --space-20: 20px;
-            --space-24: 24px;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --color-gray-400-rgb: 119, 124, 124;
-                --color-teal-300-rgb: 50, 184, 198;
-                --color-gray-300-rgb: 167, 169, 169;
-                --color-gray-200-rgb: 245, 245, 245;
-                --color-background: var(--color-charcoal-700);
-                --color-surface: var(--color-charcoal-800);
-                --color-text: var(--color-gray-200);
-                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
-                --color-primary: var(--color-teal-300);
-                --color-primary-hover: var(--color-teal-400);
-                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
-                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
-                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
-                --color-error: var(--color-red-400);
-                --color-success: var(--color-teal-300);
-                --color-warning: var(--color-orange-400);
-                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
-                --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
-            }
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-family-base);
-            background: var(--color-background);
-            color: var(--color-text);
-            line-height: 1.6;
-        }
-
-        .header {
-            background: var(--color-surface);
-            border-bottom: 1px solid var(--color-card-border);
-            padding: var(--space-20) var(--space-24);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: var(--space-16);
-        }
-
-        .logo {
-            width: 48px;
-            height: 48px;
-            background: var(--color-primary);
-            border-radius: var(--radius-base);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--color-btn-primary-text);
-            font-size: 20px;
-        }
-
-        .header-title {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .header-title h1 {
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--color-text);
-        }
-
-        .header-title p {
-            font-size: 13px;
-            color: var(--color-text-secondary);
-            margin-top: 2px;
-        }
-
-        .status-badge {
-            display: flex;
-            align-items: center;
-            gap: var(--space-8);
-            padding: var(--space-8) var(--space-16);
-            background: rgba(var(--color-teal-500-rgb), 0.15);
-            border: 1px solid rgba(var(--color-teal-500-rgb), 0.25);
-            border-radius: 20px;
-            font-size: 13px;
-            color: var(--color-success);
-            font-weight: 500;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--color-success);
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: var(--space-24);
-        }
-
-        .tabs {
-            display: flex;
-            gap: var(--space-8);
-            margin-bottom: var(--space-24);
-            border-bottom: 1px solid var(--color-card-border);
-            padding-bottom: 0;
-        }
-
-        .tab {
-            padding: var(--space-12) var(--space-20);
-            background: transparent;
-            border: none;
-            color: var(--color-text-secondary);
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            border-bottom: 2px solid transparent;
-            transition: all 0.2s;
-        }
-
-        .tab:hover {
-            color: var(--color-text);
-            background: var(--color-secondary);
-        }
-
-        .tab.active {
-            color: var(--color-primary);
-            border-bottom-color: var(--color-primary);
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--space-20);
-            margin-bottom: var(--space-24);
-        }
-
-        .card {
-            background: var(--color-surface);
-            border: 1px solid var(--color-card-border);
-            border-radius: var(--radius-lg);
-            padding: var(--space-20);
-            box-shadow: var(--shadow-sm);
-            transition: box-shadow 0.2s;
-        }
-
-        .card:hover {
-            box-shadow: var(--shadow-md);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: var(--space-16);
-        }
-
-        .card-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--color-text);
-        }
-
-        .card-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--color-secondary);
-            border-radius: var(--radius-base);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .stat-value {
-            font-size: 32px;
-            font-weight: 600;
-            color: var(--color-text);
-            margin-bottom: var(--space-8);
-        }
-
-        .stat-label {
-            font-size: 13px;
-            color: var(--color-text-secondary);
-        }
-
-        .input-group {
-            margin-bottom: var(--space-20);
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--color-text);
-            margin-bottom: var(--space-8);
-        }
-
-        .input-group input,
-        .input-group select,
-        .input-group textarea {
-            width: 100%;
-            padding: var(--space-12);
-            font-size: 14px;
-            color: var(--color-text);
-            background: var(--color-background);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            font-family: var(--font-family-base);
-            transition: border-color 0.2s;
-        }
-
-        .input-group input:focus,
-        .input-group select:focus,
-        .input-group textarea:focus {
-            outline: none;
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 3px var(--color-focus-ring);
-        }
-
-        .btn {
-            padding: var(--space-12) var(--space-20);
-            font-size: 14px;
-            font-weight: 500;
-            border: none;
-            border-radius: var(--radius-base);
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-8);
-        }
-
-        .btn-primary {
-            background: var(--color-primary);
-            color: var(--color-btn-primary-text);
-        }
-
-        .btn-primary:hover {
-            background: var(--color-primary-hover);
-        }
-
-        .btn-secondary {
-            background: var(--color-secondary);
-            color: var(--color-text);
-        }
-
-        .btn-secondary:hover {
-            background: var(--color-secondary-hover);
-        }
-
-        .btn-danger {
-            background: var(--color-error);
-            color: var(--color-white);
-        }
-
-        .btn-danger:hover {
-            opacity: 0.9;
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .threat-item {
-            padding: var(--space-16);
-            background: var(--color-background);
-            border: 1px solid var(--color-card-border);
-            border-radius: var(--radius-base);
-            margin-bottom: var(--space-12);
-        }
-
-        .threat-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: var(--space-12);
-        }
-
-        .threat-domain {
-            font-family: var(--font-family-mono);
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--color-text);
-            word-break: break-all;
-        }
-
-        .threat-score {
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .score-critical {
-            background: rgba(var(--color-red-500-rgb), 0.15);
-            color: var(--color-error);
-            border: 1px solid rgba(var(--color-red-500-rgb), 0.25);
-        }
-
-        .score-high {
-            background: rgba(var(--color-orange-500-rgb), 0.15);
-            color: var(--color-warning);
-            border: 1px solid rgba(var(--color-orange-500-rgb), 0.25);
-        }
-
-        .score-medium {
-            background: rgba(var(--color-teal-500-rgb), 0.15);
-            color: var(--color-success);
-            border: 1px solid rgba(var(--color-teal-500-rgb), 0.25);
-        }
-
-        .threat-details {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: var(--space-12);
-            font-size: 13px;
-        }
-
-        .threat-detail-item {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .threat-detail-label {
-            color: var(--color-text-secondary);
-            margin-bottom: 4px;
-        }
-
-        .threat-detail-value {
-            color: var(--color-text);
-            font-weight: 500;
-        }
-
-        .log-container {
-            background: var(--color-surface);
-            border: 1px solid var(--color-card-border);
-            border-radius: var(--radius-lg);
-            padding: var(--space-20);
-            height: 500px;
-            overflow-y: auto;
-        }
-
-        .log-entry {
-            padding: var(--space-8);
-            font-family: var(--font-family-mono);
-            font-size: 12px;
-            border-bottom: 1px solid var(--color-card-border);
-            color: var(--color-text-secondary);
-        }
-
-        .log-entry:last-child {
-            border-bottom: none;
-        }
-
-        .log-entry.info {
-            color: var(--color-text);
-        }
-
-        .log-entry.success {
-            color: var(--color-success);
-        }
-
-        .log-entry.warning {
-            color: var(--color-warning);
-        }
-
-        .log-entry.error {
-            color: var(--color-error);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--color-text-secondary);
-        }
-
-        .empty-state-icon {
-            font-size: 48px;
-            margin-bottom: var(--space-16);
-            opacity: 0.3;
-        }
-
-        .filter-bar {
-            display: flex;
-            gap: var(--space-12);
-            margin-bottom: var(--space-20);
-            flex-wrap: wrap;
-        }
-
-        .filter-bar input,
-        .filter-bar select {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
-            background: var(--color-secondary);
-            color: var(--color-text);
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: var(--space-8);
-            margin-top: var(--space-12);
-        }
-
-        .btn-small {
-            padding: 6px 12px;
-            font-size: 12px;
-        }
-
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: var(--space-16);
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .filter-bar {
-                flex-direction: column;
-            }
-
-            .filter-bar input,
-            .filter-bar select {
-                width: 100%;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSINT: one suspicious name through the public records</title>
+<meta name="description" content="A practice console for open source intelligence. Follow a made-up name through its certificate, registration, address and mailbox, and see which public source gives each answer.">
+<meta name="author" content="Ali AlEnezi">
+<link rel="canonical" href="https://siteq8.github.io/osint/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OSINT: one suspicious name through the public records">
+<meta property="og:description" content="A practice console with made-up names. Open the certificate, the registration, the address and the mailbox of each, and see where every answer comes from.">
+<meta property="og:url" content="https://siteq8.github.io/osint/">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<style>
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-latin-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-arabic-400.woff2') format('woff2'); unicode-range: U+0600-06FF; }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-arabic-600.woff2') format('woff2'); unicode-range: U+0600-06FF; }
+:root {
+  color-scheme: light;
+  --ground: #edf2f6;
+  --panel: #ffffff;
+  --tint: #e0e9f0;
+  --line: #cad6e0;
+  --edge: #7c91a4;
+  --ink: #11263a;
+  --soft: #4a6075;
+  --accent: #16324f;
+  --on-accent: #ffffff;
+  --on-accent-soft: #c3d3e2;
+  --mark: #ff9f68;
+  --critical: #ad3f14;
+  --high: #7d5200;
+  --medium: #24606f;
+  --sans: 'Alexandria', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Alexandria', monospace;
+  --margin: clamp(16px, 4vw, 40px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.6 var(--sans); }
+h1, h2, h3, p, ul, dl, dd, pre { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p { text-wrap: pretty; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .28em; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--critical); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { width: min(1200px, 100% - 2 * var(--margin)); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -80px; padding: 10px 16px; background: var(--accent); color: var(--on-accent); }
+.skip:focus { top: 12px; }
+
+.bar { background: var(--panel); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; min-height: 72px; padding-block: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; font-size: 1.125rem; text-decoration: none; }
+.brand img { display: block; width: 40px; height: 40px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.links a, .links button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font-size: .9375rem; text-decoration: none; }
+.links a:hover, .links button:hover { color: var(--ink); text-decoration: underline; }
+
+.intro { display: grid; gap: 14px; padding-block: 40px 32px; }
+h1 { font-size: clamp(1.875rem, 1.35rem + 1.75vw, 2.5rem); line-height: 1.25; letter-spacing: -.015em; }
+.lead { max-width: 74ch; color: var(--soft); font-size: 1.0625rem; line-height: 1.7; }
+
+.console { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow: clip; }
+.watch { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; align-items: end; padding: 18px 24px 22px; border-bottom: 1px solid var(--line); }
+label { display: grid; gap: 6px; color: var(--soft); font-size: .875rem; }
+input, select { height: 44px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 4px; background: var(--panel); color: var(--ink); font-size: 1rem; }
+input { width: 100%; }
+.btn, .plain { min-height: 44px; padding: 6px 18px; border: 1px solid var(--accent); border-radius: 4px; font-size: .9375rem; line-height: 1.3; }
+.btn { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn:hover { background: var(--ink); }
+.plain { background: none; color: var(--accent); }
+.plain:hover { background: var(--tint); }
+.btn:active, .plain:active { opacity: .85; }
+.watch .btn { width: 212px; }
+
+.split { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+.list { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.list > p { padding: 12px 24px; border-bottom: 1px solid var(--line); color: var(--soft); font-size: .875rem; }
+.names { flex: 1 1 0; min-height: 560px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+.names li { border-bottom: 1px solid var(--line); }
+.names button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; width: 100%; min-height: 66px; padding: 10px 24px; border: 0; background: none; text-align: left; }
+.names button:hover { background: var(--ground); }
+.names b { font: 600 .9375rem/1.45 var(--mono); overflow-wrap: anywhere; }
+bdi:lang(ar) { font-family: var(--sans); }
+.names .n { grid-row: 1; grid-column: 2; font-weight: 600; font-size: 1.125rem; line-height: 1.3; text-align: right; font-variant-numeric: tabular-nums; }
+.names small { color: var(--soft); font-size: .875rem; }
+.names small + small { text-align: right; }
+.critical { color: var(--critical); }
+.high { color: var(--high); }
+.medium { color: var(--medium); }
+.names button[aria-current] { background: var(--accent); color: var(--on-accent); }
+.names button[aria-current] small { color: var(--on-accent-soft); }
+.names button[aria-current] .n { color: var(--mark); }
+.list .none { border-bottom: 0; padding-block: 24px; font-size: 1rem; }
+
+.record { display: flex; flex-direction: column; min-width: 0; }
+.who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 20px 24px; }
+.who h2 { font: 600 1.25rem/1.4 var(--mono); overflow-wrap: anywhere; }
+.who p { color: var(--soft); font-size: .9375rem; }
+.who div { flex: 1 1 300px; min-width: 0; }
+.trail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); background: var(--ground); }
+.trail button { display: grid; gap: 2px; align-content: center; min-height: 72px; padding: 10px 16px 10px 24px; border: 0; border-left: 1px solid var(--line); background: none; text-align: left; }
+.trail button:first-child { border-left: 0; }
+.trail [aria-selected='false']:hover { background: var(--tint); }
+.trail span { color: var(--soft); font-size: .875rem; }
+.trail b { font-weight: 600; font-size: .9375rem; line-height: 1.4; }
+.trail [aria-selected='true'] { background: var(--accent); color: var(--on-accent); }
+.trail [aria-selected='true'] span { color: var(--on-accent-soft); }
+.sheet { flex: 1; padding: 0 24px 24px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { color: var(--soft); font-weight: 400; font-size: .875rem; }
+tbody th { width: 24%; font-weight: 400; color: var(--soft); }
+tbody td { overflow-wrap: anywhere; font-weight: 600; }
+tbody td:last-child { width: 32%; font-weight: 400; color: var(--soft); font-size: .9375rem; }
+td .go { display: inline; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.read { display: grid; gap: 4px; max-width: 70ch; margin-top: 20px; }
+.read h3 { font-size: 1rem; }
+
+.part { padding-top: 64px; }
+.part h2 { font-size: clamp(1.375rem, 1.2rem + .6vw, 1.625rem); line-height: 1.35; }
+.tools { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 16px; align-items: end; margin-top: 18px; }
+.log { margin-top: 16px; max-height: 292px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); scrollbar-width: thin; }
+.log li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 16px; padding: 10px 24px; border-bottom: 1px solid var(--line); font-size: .9375rem; overflow-wrap: anywhere; }
+.log li:last-child { border-bottom: 0; }
+.log time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
+.points { display: grid; gap: 12px; margin-top: 18px; }
+.points li { padding-top: 12px; border-top: 1px solid var(--line); }
+pre { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font: 400 .9375rem/1.7 var(--mono); overflow-x: auto; }
+pre + p, .points + p { margin-top: 14px; }
+
+.foot { margin-top: 72px; border-top: 1px solid var(--line); background: var(--panel); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding-block: 28px 36px; color: var(--soft); font-size: .9375rem; }
+
+@media (max-width: 1000px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .list { border-right: 0; }
+  .names { flex: none; min-height: 0; overflow: visible; }
+  .names li:last-child { border-bottom-width: 1px; }
+}
+@media (max-width: 720px) {
+  .intro { padding-block: 32px 24px; }
+  .watch { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 20px; }
+  .watch .btn { width: 100%; }
+  .list > p, .names button { padding-inline: 16px; }
+  .who { padding: 18px 16px; }
+  .who .plain { width: 100%; }
+  .trail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trail button { padding-inline: 16px 10px; }
+  .trail button:nth-child(3) { border-left: 0; }
+  .trail button:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .sheet { padding: 0 16px 16px; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { display: grid; gap: 0; padding-block: 12px; border-bottom: 1px solid var(--line); }
+  tbody th, tbody td, tbody td:last-child { display: block; width: auto; padding: 0; border: 0; }
+  tbody th { font-size: .875rem; }
+  tbody td:last-child { font-size: .875rem; }
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools label:first-child, .tools label:nth-child(2) { grid-column: 1 / -1; }
+  .tools select { width: 100%; }
+  .log li { padding-inline: 16px; grid-template-columns: 5.5em minmax(0, 1fr); gap: 10px; }
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<meta property="og:image" content="https://siteq8.github.io/osint/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-    <div class="header">
-        <div class="header-content">
-            <div class="logo-area">
-                <div class="logo">MOI</div>
-                <div class="header-title">
-                    <h1>OSINT Threat Intelligence Platform</h1>
-                    <p>Ali AlEnezi</p>
-                </div>
-            </div>
-            <div class="status-badge">
-                <span class="status-dot"></span>
-                <span id="systemStatus">System Active</span>
-            </div>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="about/mark.svg" width="40" height="40" alt="">OSINT</a>
+    <nav class="links" aria-label="Main">
+      <a href="#limits">Limits</a>
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <a href="https://github.com/SiteQ8/osint">GitHub</a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="intro">
+      <h1>Follow a suspicious name through the public records</h1>
+      <p class="lead">This is a practice console with made-up names. Choose one, then open its certificate, its registration, its address and the mailbox behind it. Beside each answer is the public source an analyst would get it from.</p>
+    </section>
+
+    <section class="console" aria-label="Practice console">
+      <form class="watch" id="watch" autocomplete="off">
+        <label>Words to watch for, with a comma between them <input type="text" id="words" value="demobank, demotel, demoair, demoenergy, ministry, gulf, البنك" spellcheck="false"></label>
+        <label>Lowest score to keep
+          <select id="least"><option value="50">50 and above</option><option value="65" selected>65 and above</option><option value="80">80 and above</option></select>
+        </label>
+        <button type="button" class="btn" id="feed">Let more names arrive</button>
+      </form>
+      <div class="split">
+        <div class="list">
+          <p id="kept" role="status"></p>
+          <ul class="names" id="names"></ul>
+          <p class="none" id="none" hidden>No name in the sample carries these words at this score.</p>
+          <noscript><p class="none">The console needs JavaScript. The README on GitHub lists what each record holds.</p></noscript>
         </div>
+        <div class="record" id="record">
+          <div class="who">
+            <div><h2 id="name"></h2><p id="state"></p></div>
+            <button type="button" class="plain" id="block"></button>
+          </div>
+          <div class="trail" id="trail" role="tablist" aria-label="Records of this name"></div>
+          <div class="sheet" id="sheet" role="tabpanel" tabindex="-1">
+            <table>
+              <thead><tr><th scope="col">Asked</th><th scope="col">Answer</th><th scope="col">Where it comes from</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="read"><h3>How to read it</h3><p id="read"></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="log">
+      <h2>Log of this visit</h2>
+      <form class="tools" id="logtools" autocomplete="off">
+        <label>Find in the log <input type="search" id="find" placeholder="part of a line"></label>
+        <label>Show
+          <select id="kind"><option value="">Every line</option><option value="name">Names that arrived</option><option value="act">What you did</option></select>
+        </label>
+        <button type="button" class="plain" id="save">Save as text</button>
+        <button type="button" class="plain" id="clear">Clear</button>
+      </form>
+      <ul class="log" id="lines"></ul>
+    </section>
+
+    <div class="part pair">
+      <section id="limits">
+        <h2>What it does not do</h2>
+        <ul class="points">
+          <li>It looks nothing up. No registry, name server or other service is asked, and nothing you type leaves the browser.</li>
+          <li>It blocks nothing. The button only changes the state of a name in this list.</li>
+          <li>The scores were set by hand for the sample. They show what a threshold does, not how a score is worked out.</li>
+        </ul>
+        <p>To watch the real certificate logs, use <a href="https://kwtcyberwatch.3li.info/">KWTCyberWatch</a> or <a href="https://tayyar.3li.info/">Tayyar</a>.</p>
+      </section>
+      <section id="run">
+        <h2>Open it on your machine</h2>
+<pre>git clone https://github.com/SiteQ8/osint.git</pre>
+        <p>Then open <b>docs/index.html</b> in a browser. There is nothing to install.</p>
+      </section>
     </div>
+  </div>
+</main>
 
-    <div class="container">
-        <p style="margin: 0 0 12px; font-size: 12px; color: var(--color-text-secondary);">Demo data: the results shown here are hardcoded samples that only show how the tool works. Every brand, domain and organisation in them is fictional.</p>
-        <div class="tabs">
-            <button class="tab active" onclick="switchTab('dashboard')">📊 Dashboard</button>
-            <button class="tab" onclick="switchTab('certstream')">🔐 CertStream Monitor</button>
-            <button class="tab" onclick="switchTab('domain')">🌐 Domain Intelligence</button>
-            <button class="tab" onclick="switchTab('ip')">🖥️ IP Analysis</button>
-            <button class="tab" onclick="switchTab('email')">✉️ Email Intelligence</button>
-            <button class="tab" onclick="switchTab('logs')">📋 Activity Logs</button>
-        </div>
+<footer class="foot">
+  <div class="wrap">
+    <p>OSINT is by Ali AlEnezi, under the MIT licence.</p>
+    <p><a href="https://github.com/SiteQ8/osint">Code on GitHub</a></p>
+  </div>
+</footer>
 
-        <div id="dashboard" class="tab-content active">
-            <div class="grid">
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Threats Detected</span>
-                        <div class="card-icon">⚠️</div>
-                    </div>
-                    <div class="stat-value" id="threatsCount">0</div>
-                    <div class="stat-label">Last 24 hours</div>
-                </div>
+<!-- Every name, address and mailbox below is made up. The addresses are the ranges kept for documentation. -->
+<script type="application/json" id="sample">{
+"hosts": {
+  "a": {"ip": "203.0.113.24", "net": "203.0.113.0/24", "operator": "Demo Hosting A", "as": "AS64500", "country": "Netherlands", "kind": "Data centre", "reverse": "vps-24.example.net", "listed": "On two"},
+  "b": {"ip": "198.51.100.77", "net": "198.51.100.0/24", "operator": "Demo Hosting B", "as": "AS64501", "country": "Singapore", "kind": "Data centre", "reverse": "None", "listed": "On one"},
+  "c": {"ip": "192.0.2.140", "net": "192.0.2.128/25", "operator": "Demo Telecom C", "as": "AS64502", "country": "Kuwait", "kind": "Home connection", "reverse": "pool-140.example.net", "listed": "On none"},
+  "d": {"ip": "192.0.2.16", "net": "192.0.2.0/25", "operator": "Demo Hosting C", "as": "AS64503", "country": "Germany", "kind": "Data centre", "reverse": "web.example.org", "listed": "On none"}
+},
+"names": [
+  {"name": "demobank-a-secure-login.top", "score": 94, "at": "08:14", "seen": 2, "days": 1, "registrar": "Demo Registrar A", "host": "a", "mail": "alerts@demobank-a-secure-login.top", "box": "own", "spf": 0, "dmarc": "None"},
+  {"name": "demobank-b-verify-account.xyz", "score": 91, "at": "08:52", "seen": 3, "days": 0, "registrar": "Demo Registrar A", "host": "a", "mail": "verify@demobank-b-verify-account.xyz", "box": "own", "spf": 1, "dmarc": "None"},
+  {"name": "البنك-التجريبي.com", "log": "xn----ymcbcclo4b1kieu3db.com", "score": 86, "at": "09:20", "seen": 1, "days": 3, "registrar": "Demo Registrar B", "host": "c", "mail": "demobank.d.support@freemail.example", "box": "free", "spf": 1, "dmarc": "Quarantine"},
+  {"name": "demo-ministry-portal.info", "score": 83, "at": "09:47", "seen": 4, "days": 6, "registrar": "Demo Registrar B", "host": "b", "mail": "no-reply@demo-ministry-portal.info", "box": "own", "spf": 1, "dmarc": "None"},
+  {"name": "demotel-b-bill.club", "score": 78, "at": "10:05", "seen": 2, "days": 0, "registrar": "Demo Registrar A", "host": "a", "mail": "bill-7731@throwaway.example", "box": "throwaway", "spf": 1, "dmarc": "None"},
+  {"name": "demotel-a-offers.online", "score": 72, "at": "10:31", "seen": 2, "days": 12, "registrar": "Demo Registrar B", "host": "b", "mail": "offers@demotel-a-offers.online", "box": "own", "spf": 0, "dmarc": "None"},
+  {"name": "demoair-a-booking.site", "score": 69, "at": "11:02", "seen": 3, "days": 20, "registrar": "Demo Registrar B", "host": "b", "mail": "demoair.refunds@freemail.example", "box": "free", "spf": 1, "dmarc": "Quarantine"},
+  {"name": "demoenergy-a-careers.net", "score": 66, "at": "11:26", "seen": 2, "days": 61, "registrar": "Demo Registrar A", "host": "c", "mail": "hr@demoenergy-a-careers.net", "box": "own", "spf": 1, "dmarc": "None"},
+  {"name": "gulf-garden-club.org", "score": 52, "at": "11:40", "seen": 2, "days": 3310, "registrar": "Demo Registrar C", "host": "d", "mail": "info@gulf-garden-club.org", "box": "known", "spf": 1, "dmarc": "Quarantine", "breach": "Found in one"}
+],
+"later": [
+  {"name": "demobank-c-bank-online.com", "score": 81, "at": "12:03", "seen": 2, "days": 1, "registrar": "Demo Registrar A", "host": "a", "mail": "service@demobank-c-bank-online.com", "box": "own", "spf": 0, "dmarc": "None"},
+  {"name": "demotel-c-payment.site", "score": 74, "at": "12:19", "seen": 3, "days": 0, "registrar": "Demo Registrar A", "host": "a", "mail": "pay-2210@throwaway.example", "box": "throwaway", "spf": 1, "dmarc": "None"},
+  {"name": "demoair-a-refund.top", "score": 80, "at": "12:41", "seen": 2, "days": 2, "registrar": "Demo Registrar B", "host": "b", "mail": "demoair.refunds@freemail.example", "box": "free", "spf": 1, "dmarc": "Quarantine"},
+  {"name": "demobank-d-portal.org", "score": 67, "at": "13:08", "seen": 4, "days": 5, "registrar": "Demo Registrar B", "host": "b", "mail": "portal@demobank-d-portal.org", "box": "own", "spf": 1, "dmarc": "None"},
+  {"name": "gulf-sailing-school.net", "score": 51, "at": "13:15", "seen": 2, "days": 2230, "registrar": "Demo Registrar C", "host": "d", "mail": "office@gulf-sailing-school.net", "box": "known", "spf": 1, "dmarc": "Quarantine", "breach": "Found in one"},
+  {"name": "البنك-التجريبي-دخول.xyz", "log": "xn-----btdbdcnqujt5slaehu9b5ab.xyz", "score": 88, "at": "13:30", "seen": 1, "days": 1, "registrar": "Demo Registrar B", "host": "c", "mail": "demobank.d.login@freemail.example", "box": "free", "spf": 1, "dmarc": "Quarantine"},
+  {"name": "demotel-b-verify.info", "score": 76, "at": "13:52", "seen": 2, "days": 0, "registrar": "Demo Registrar A", "host": "a", "mail": "verify@demotel-b-verify.info", "box": "own", "spf": 0, "dmarc": "None"}
+]
+}</script>
+<script>
+(function () {
+  'use strict';
+  var data = JSON.parse(document.getElementById('sample').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var arrived = data.names.slice();
+  var waiting = data.later.slice();
+  var blocked = {};
+  var lines = [];
+  var timer = 0;
+  var fresh = '';
+  var chosen = arrived[0];
+  var open = 'certificate';
+  var tabs = [['certificate', 'Certificate'], ['domain', 'Domain'], ['address', 'Address'], ['mailbox', 'Mailbox']];
 
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Domains Monitored</span>
-                        <div class="card-icon">🌍</div>
-                    </div>
-                    <div class="stat-value" id="domainsCount">0</div>
-                    <div class="stat-label">Active monitoring</div>
-                </div>
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function arabic(s) { return /[\u0600-\u06ff]/.test(s); }
+  // an Arabic name is laid out as the address bar shows it, with its ending on the right
+  function put(box, name) {
+    box.textContent = '';
+    var b = el('bdi', '', name);
+    b.dir = 'ltr';
+    if (arabic(name)) b.lang = 'ar';
+    box.appendChild(b);
+  }
+  function level(s) { return s >= 80 ? 'critical' : s >= 65 ? 'high' : 'medium'; }
+  function count(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function spell(n) { return ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] || String(n); }
+  function age(d) {
+    if (d === 0) return 'Registered the same day';
+    if (d < 60) return count(d, 'day', 'days') + ' old';
+    if (d < 730) return count(Math.round(d / 30.4), 'month', 'months') + ' old';
+    return count(Math.floor(d / 365.25), 'year', 'years') + ' old';
+  }
+  function before(d) {
+    if (d === 0) return 'The same day as the certificate';
+    if (d < 60) return count(d, 'day', 'days') + ' before the certificate';
+    if (d < 730) return count(Math.round(d / 30.4), 'month', 'months') + ' before the certificate';
+    return count(Math.floor(d / 365.25), 'year', 'years') + ' before the certificate';
+  }
 
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Phishing Attempts</span>
-                        <div class="card-icon">🎣</div>
-                    </div>
-                    <div class="stat-value" id="phishingCount">0</div>
-                    <div class="stat-label">Blocked today</div>
-                </div>
+  /* ---------- which names are kept ---------- */
+  function words() { return $('words').value.split(/[,،]/).map(function (w) { return w.trim().toLowerCase(); }).filter(Boolean); }
+  function found(d) { var n = d.name.toLowerCase(); return words().filter(function (w) { return n.indexOf(w) > -1; }); }
+  function kept() {
+    var least = +$('least').value;
+    return arrived.filter(function (d) { return d.score >= least && found(d).length; }).sort(function (a, b) { return b.score - a.score; });
+  }
 
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Critical Alerts</span>
-                        <div class="card-icon">🚨</div>
-                    </div>
-                    <div class="stat-value" id="criticalCount">0</div>
-                    <div class="stat-label">Requires attention</div>
-                </div>
-            </div>
+  /* ---------- the four records ---------- */
+  var boxes = { own: 'On the same name', free: 'A free provider', throwaway: 'A throwaway provider', known: 'On the same name' };
+  var short = { own: 'On the same name', free: 'Free provider', throwaway: 'Throwaway', known: 'On the same name' };
+  function sameHost(d) { return arrived.filter(function (x) { return x.host === d.host && x !== d; }); }
+  var records = {
+    certificate: {
+      key: function (d) { return 'Issued ' + d.at + ' UTC'; },
+      rows: function (d) {
+        return [
+          ['Names in it', d.name + (d.log ? '' : ', www.' + d.name), 'Certificate log'],
+          d.log && ['Written in the log', d.log, 'Certificate log'],
+          ['Issued', d.at + ' UTC', 'Certificate log'],
+          ['Seen in the log', count(d.seen, 'minute', 'minutes') + ' later', 'Certificate log'],
+          ['Issued by', 'Demo CA, after an automatic check', 'Certificate log'],
+          ['Valid for', '90 days', 'Certificate log'],
+          ['Caught by', found(d).join(', ') || 'None of your words now', 'Your words']
+        ];
+      },
+      read: function (d) {
+        return d.log
+          ? 'The log writes an Arabic name in Latin letters, so a search for the Arabic word alone would have missed it. Put the name back into Arabic before you compare it.'
+          : 'The name was in the log ' + count(d.seen, 'minute', 'minutes') + ' after its certificate was issued, often before the page behind it is up. The certificate proves that someone controls the name, not who they are.';
+      }
+    },
+    domain: {
+      key: function (d) { return age(d.days); },
+      rows: function (d) {
+        return [
+          ['Registered', before(d.days), 'Registration data (RDAP)'],
+          ['Registrar', d.registrar, 'Registration data (RDAP)'],
+          ['Holder', 'Hidden by a privacy service', 'Registration data (RDAP)'],
+          ['Name servers', 'ns1.example.net, ns2.example.net', 'DNS, NS record'],
+          ['Site', data.hosts[d.host].ip, 'DNS, A record'],
+          ['Mail server', d.box === 'own' || d.box === 'known' ? (d.spf ? 'mail.example.net' : 'None') : 'None', 'DNS, MX record']
+        ];
+      },
+      read: function (d) {
+        return d.days < 60
+          ? 'Names made for fraud are often only days old. The holder is hidden, so the report goes to the registrar.'
+          : d.days < 730
+            ? spell(Math.round(d.days / 30.4)) + ' months is long enough to pass a filter that only stops new names, so age alone does not clear it.'
+            : 'Years of renewals do not fit a fraud campaign. One of your words caught it, and nothing else speaks against it.';
+      }
+    },
+    address: {
+      key: function (d) { return data.hosts[d.host].ip; },
+      rows: function (d) {
+        var h = data.hosts[d.host];
+        return [
+          ['Operator', h.operator + ', ' + h.net, 'Regional address registry'],
+          ['Announced by', h.as, 'Routing tables (BGP)'],
+          ['Country', h.country + ', an estimate', 'Location database'],
+          ['Kind of line', h.kind, 'Location database'],
+          ['Reverse name', h.reverse, 'DNS, PTR record'],
+          ['Blocklists', h.listed, 'Public blocklists'],
+          ['Other names on it', sameHost(d), 'Passive DNS']
+        ];
+      },
+      read: function (d) {
+        var n = sameHost(d).length;
+        if (d.host === 'c') return 'This is a home connection, so the site may be running on a device whose owner knows nothing about it. Treat the owner as a victim until the facts say otherwise.';
+        if (d.host === 'd') return 'Two small clubs can share a server for years. A shared address matters when the names on it are young and imitate the same kind of company.';
+        return spell(n) + (n === 1 ? ' more name' : ' more names') + ' in the sample ' + (n === 1 ? 'answers' : 'answer') + ' from the same address. Read them as one campaign, and one report to the operator can close them together.';
+      }
+    },
+    mailbox: {
+      key: function (d) { return short[d.box]; },
+      rows: function (d) {
+        return [
+          ['Written from', d.mail, 'The message itself'],
+          ['Kind of mailbox', boxes[d.box], 'Lists of mail providers'],
+          ['SPF', d.spf ? 'Present' : 'None', 'DNS, TXT record'],
+          ['DMARC', d.dmarc, 'DNS, TXT record'],
+          ['Known breaches', d.breach || 'Found in none', 'Breach notification service']
+        ];
+      },
+      read: function (d) {
+        return {
+          own: d.spf
+            ? 'The message passes SPF. That proves it came from this name, not from the organisation the name imitates.'
+            : 'There is nothing to check this sender against, which is a good reason to hold the message.',
+          free: 'A bank, an airline or a ministry does not write to people from a free mailbox.',
+          throwaway: 'A throwaway mailbox lives for a few hours. It does not say who used it, but no company writes to its customers from one.',
+          known: 'A mailbox found in an old breach has been in use for years, and that fits the age of the name.'
+        }[d.box];
+      }
+    }
+  };
 
-            <div class="card">
-                <div class="card-header">
-                    <span class="card-title">Recent Threats</span>
-                </div>
-                <div id="recentThreats"></div>
-            </div>
-        </div>
+  /* ---------- drawing ---------- */
+  function drawNames() {
+    var list = kept(), box = $('names');
+    box.textContent = '';
+    list.forEach(function (d) {
+      var li = el('li'), b = el('button'), name = el('b'), l = level(d.score);
+      b.type = 'button';
+      if (d === chosen) b.setAttribute('aria-current', 'true');
+      put(name, d.name);
+      b.appendChild(name);
+      b.appendChild(el('span', 'n ' + l, d.score));
+      b.appendChild(el('small', '', blocked[d.name] ? 'Marked as blocked' : d.name === fresh ? 'Just arrived, ' + d.at : 'Issued ' + d.at));
+      b.appendChild(el('small', '', l));
+      b.addEventListener('click', function () { choose(d, true); });
+      li.appendChild(b);
+      box.appendChild(li);
+    });
+    $('none').hidden = list.length > 0;
+    $('kept').textContent = list.length + ' of ' + arrived.length + ' names kept, highest score first';
+  }
+  function drawRecord() {
+    var d = chosen, l = level(d.score);
+    put($('name'), d.name);
+    $('state').textContent = 'Score ' + d.score + ', ' + l + (blocked[d.name] ? '. Marked as blocked.' : '');
+    $('block').textContent = blocked[d.name] ? 'Take the mark off' : 'Mark as blocked';
+    var trail = $('trail');
+    if (!trail.children.length) {
+      tabs.forEach(function (t) {
+        var b = el('button');
+        b.type = 'button';
+        b.id = 'tab-' + t[0];
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-controls', 'sheet');
+        b.appendChild(el('span', '', t[1]));
+        b.appendChild(el('b'));
+        b.addEventListener('click', function () { show(t[0]); });
+        trail.appendChild(b);
+      });
+    }
+    tabs.forEach(function (t, i) {
+      var b = trail.children[i], on = t[0] === open;
+      b.setAttribute('aria-selected', on);
+      b.tabIndex = on ? 0 : -1;
+      b.lastChild.textContent = records[t[0]].key(d);
+    });
+    $('sheet').setAttribute('aria-labelledby', 'tab-' + open);
+    var body = $('rows');
+    body.textContent = '';
+    records[open].rows(d).filter(Boolean).forEach(function (r) {
+      var tr = el('tr'), th = el('th', '', r[0]), td = el('td');
+      th.scope = 'row';
+      if (Array.isArray(r[1])) {
+        if (!r[1].length) td.textContent = 'None in the sample';
+        r[1].forEach(function (x, i) {
+          if (i) td.appendChild(document.createTextNode(', '));
+          var go = el('button', 'go');
+          go.type = 'button';
+          put(go, x.name);
+          go.addEventListener('click', function () { choose(x, false); });
+          td.appendChild(go);
+        });
+      } else if (arabic(r[1])) put(td, r[1]);
+      else td.textContent = r[1];
+      tr.appendChild(th);
+      tr.appendChild(td);
+      tr.appendChild(el('td', '', r[2]));
+      body.appendChild(tr);
+    });
+    $('read').textContent = records[open].read(d);
+  }
+  function choose(d, moved) {
+    chosen = d;
+    note('act', 'Opened the ' + open + ' of ' + d.name);
+    drawNames();
+    drawRecord();
+    // on a phone the record sits under the list, so the page goes down to it
+    if (moved && matchMedia('(max-width: 1000px)').matches) $('record').scrollIntoView({ block: 'start' });
+  }
+  function show(tab) {
+    open = tab;
+    note('act', 'Opened the ' + tab + ' of ' + chosen.name);
+    drawRecord();
+  }
+  $('trail').addEventListener('keydown', function (e) {
+    var i = tabs.map(function (t) { return t[0]; }).indexOf(open), step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    show(tabs[(i + step + tabs.length) % tabs.length][0]);
+    $('tab-' + open).focus();
+  });
 
-        <div id="certstream" class="tab-content">
-            <div class="card" style="margin-bottom: 20px;">
-                <div class="card-header">
-                    <span class="card-title">Certificate Transparency Log Monitor</span>
-                </div>
-                <p style="color: var(--color-text-secondary); margin-bottom: 20px; font-size: 14px;">
-                    Real-time monitoring of SSL/TLS certificates to detect potential phishing domains targeting Kuwait entities
-                </p>
-                <div class="input-group">
-                    <label>Keywords to Monitor (comma-separated)</label>
-                    <input type="text" id="certstreamKeywords" placeholder="kuwait, demobank-a, demobank-b, demobank-c, gulf, الكويت, بنك" value="kuwait, demobank-a, demobank-b, demobank-c, gulf, الكويت, بنك">
-                </div>
-                <div class="input-group">
-                    <label>Threat Score Threshold</label>
-                    <select id="scoreThreshold">
-                        <option value="50">50 - Low (All suspicious)</option>
-                        <option value="65" selected>65 - Medium (Likely threats)</option>
-                        <option value="80">80 - High (Critical only)</option>
-                    </select>
-                </div>
-                <div style="display: flex; gap: 12px;">
-                    <button class="btn btn-primary" onclick="startCertstream()">
-                        ▶️ Start Monitoring
-                    </button>
-                    <button class="btn btn-danger" onclick="stopCertstream()" disabled id="stopBtn">
-                        ⏹️ Stop Monitoring
-                    </button>
-                </div>
-            </div>
+  /* ---------- more names arrive ---------- */
+  function stop() { clearInterval(timer); timer = 0; $('feed').textContent = waiting.length ? 'Let more names arrive' : 'Start over'; }
+  function arrive() {
+    var d = waiting.shift();
+    arrived.push(d);
+    fresh = d.name;
+    note('name', d.name + ' arrived, score ' + d.score + (kept().indexOf(d) > -1 ? '' : ', not kept'));
+    drawNames();
+    if (open === 'address') drawRecord();
+    if (!waiting.length) { stop(); note('name', 'The sample has no more names'); }
+  }
+  $('feed').addEventListener('click', function () {
+    if (timer) { stop(); note('act', 'Stopped the feed'); return; }
+    if (!waiting.length) {
+      arrived = data.names.slice();
+      waiting = data.later.slice();
+      blocked = {};
+      fresh = '';
+      chosen = arrived[0];
+      note('act', 'Started over');
+      stop();
+      drawNames();
+      drawRecord();
+      return;
+    }
+    note('act', 'Started the feed for: ' + words().join(', '));
+    $('feed').textContent = 'Stop';
+    timer = setInterval(arrive, 3000);
+    arrive();
+  });
+  $('watch').addEventListener('submit', function (e) { e.preventDefault(); });
+  ['words', 'least'].forEach(function (id) { $(id).addEventListener('input', function () { drawNames(); if (open === 'certificate') drawRecord(); }); });
+  $('block').addEventListener('click', function () {
+    blocked[chosen.name] = !blocked[chosen.name];
+    note('act', (blocked[chosen.name] ? 'Marked as blocked: ' : 'Took the mark off: ') + chosen.name);
+    drawNames();
+    drawRecord();
+  });
 
-            <div class="card">
-                <div class="card-header">
-                    <span class="card-title">Detected Suspicious Certificates</span>
-                    <span class="badge" id="certCount">0 detected</span>
-                </div>
-                <div id="certstreamResults"></div>
-            </div>
-        </div>
+  /* ---------- the log ---------- */
+  function clock() { return new Date().toTimeString().slice(0, 8); }
+  function note(kind, text) {
+    lines.unshift({ at: clock(), kind: kind, text: text });
+    lines = lines.slice(0, 500);
+    drawLog();
+  }
+  function drawLog() {
+    var q = $('find').value.trim().toLowerCase(), k = $('kind').value, box = $('lines');
+    var list = lines.filter(function (x) { return (!k || x.kind === k) && (!q || x.text.toLowerCase().indexOf(q) > -1); });
+    box.textContent = '';
+    list.forEach(function (x) {
+      var li = el('li');
+      li.appendChild(el('time', '', x.at));
+      li.appendChild(el('span', '', x.text));
+      box.appendChild(li);
+    });
+    if (!list.length) {
+      var li = el('li');
+      li.appendChild(el('span'));
+      li.appendChild(el('span', '', lines.length ? 'No line matches.' : 'The log is empty.'));
+      box.appendChild(li);
+    }
+  }
+  $('find').addEventListener('input', drawLog);
+  $('kind').addEventListener('input', drawLog);
+  $('logtools').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('clear').addEventListener('click', function () { lines = []; drawLog(); });
+  $('save').addEventListener('click', function () {
+    var url = URL.createObjectURL(new Blob([lines.map(function (x) { return x.at + '  ' + x.text; }).join('\n') + '\n'], { type: 'text/plain' }));
+    var a = el('a');
+    a.href = url;
+    a.download = 'osint-log.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    note('act', 'Saved the log');
+  });
 
-        <div id="domain" class="tab-content">
-            <div class="card" style="margin-bottom: 20px;">
-                <div class="card-header">
-                    <span class="card-title">Domain Intelligence Lookup</span>
-                </div>
-                <div class="input-group">
-                    <label>Domain Name</label>
-                    <input type="text" id="domainInput" placeholder="example.com">
-                </div>
-                <button class="btn btn-primary" onclick="analyzeDomain()">
-                    🔍 Analyze Domain
-                </button>
-            </div>
-
-            <div class="card">
-                <div id="domainResults"></div>
-            </div>
-        </div>
-
-        <div id="ip" class="tab-content">
-            <div class="card" style="margin-bottom: 20px;">
-                <div class="card-header">
-                    <span class="card-title">IP Address Analysis</span>
-                </div>
-                <div class="input-group">
-                    <label>IP Address</label>
-                    <input type="text" id="ipInput" placeholder="192.168.1.1">
-                </div>
-                <button class="btn btn-primary" onclick="analyzeIP()">
-                    🔍 Analyze IP
-                </button>
-            </div>
-
-            <div class="card">
-                <div id="ipResults"></div>
-            </div>
-        </div>
-
-        <div id="email" class="tab-content">
-            <div class="card" style="margin-bottom: 20px;">
-                <div class="card-header">
-                    <span class="card-title">Email Intelligence</span>
-                </div>
-                <div class="input-group">
-                    <label>Email Address</label>
-                    <input type="text" id="emailInput" placeholder="user@example.com">
-                </div>
-                <button class="btn btn-primary" onclick="analyzeEmail()">
-                    🔍 Analyze Email
-                </button>
-            </div>
-
-            <div class="card">
-                <div id="emailResults"></div>
-            </div>
-        </div>
-
-        <div id="logs" class="tab-content">
-            <div class="filter-bar">
-                <input type="text" id="logFilter" placeholder="Filter logs..." onkeyup="filterLogs()">
-                <select id="logLevel" onchange="filterLogs()">
-                    <option value="all">All Levels</option>
-                    <option value="info">Info</option>
-                    <option value="success">Success</option>
-                    <option value="warning">Warning</option>
-                    <option value="error">Error</option>
-                </select>
-                <button class="btn btn-secondary" onclick="clearLogs()">
-                    🗑️ Clear Logs
-                </button>
-                <button class="btn btn-primary" onclick="exportLogs()">
-                    💾 Export Logs
-                </button>
-            </div>
-
-            <div class="log-container" id="logContainer"></div>
-        </div>
+  drawNames();
+  drawRecord();
+  note('name', arrived.length + ' names were in the sample when the page opened');
+})();
+</script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذه الأداة عمل مستقل لعلي العنزي ولا تمثل أي جهة حكومية، والأسماء والعناوين والنتائج فيها مختلقة، وهي لا تبحث عن شيء في الإنترنت ولا تحجب شيئا، ولا يجوز جمع المعلومات عن الناس والجهات إلا لغرض دفاعي مشروع.</span><span data-l="en" lang="en" dir="ltr">OSINT is independent work by Ali AlEnezi and does not represent any government body. The names, addresses and results in it are made up. It looks nothing up and blocks nothing. Gather information about people and organisations only for lawful, defensive work.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+      <button type="button" class="sq-text" data-sq-lang><span data-l="ar" lang="ar" dir="rtl">English</span><span data-l="en" lang="en" dir="ltr">العربية</span></button>
     </div>
-
-    <script>
-        let certstreamActive = false;
-        let certstreamInterval = null;
-        let detectedThreats = [];
-        let logs = [];
-
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-            
-            event.target.classList.add('active');
-            document.getElementById(tabName).classList.add('active');
-            
-            addLog(`Switched to ${tabName} tab`, 'info');
-        }
-
-        function addLog(message, level = 'info') {
-            const timestamp = new Date().toLocaleString('en-GB', {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
-            });
-            
-            const logEntry = {
-                timestamp,
-                message,
-                level
-            };
-            
-            logs.unshift(logEntry);
-            
-            if (logs.length > 500) {
-                logs = logs.slice(0, 500);
-            }
-            
-            displayLogs();
-        }
-
-        function displayLogs() {
-            const container = document.getElementById('logContainer');
-            const filter = document.getElementById('logFilter')?.value.toLowerCase() || '';
-            const levelFilter = document.getElementById('logLevel')?.value || 'all';
-            
-            let filteredLogs = logs;
-            
-            if (filter) {
-                filteredLogs = filteredLogs.filter(log => 
-                    log.message.toLowerCase().includes(filter) || 
-                    log.timestamp.toLowerCase().includes(filter)
-                );
-            }
-            
-            if (levelFilter !== 'all') {
-                filteredLogs = filteredLogs.filter(log => log.level === levelFilter);
-            }
-            
-            if (filteredLogs.length === 0) {
-                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><p>No logs to display</p></div>';
-                return;
-            }
-            
-            container.innerHTML = filteredLogs.map(log => 
-                `<div class="log-entry ${log.level}">[${log.timestamp}] ${log.message}</div>`
-            ).join('');
-        }
-
-        function filterLogs() {
-            displayLogs();
-        }
-
-        function clearLogs() {
-            if (confirm('Are you sure you want to clear all logs?')) {
-                logs = [];
-                displayLogs();
-                addLog('Logs cleared by user', 'info');
-            }
-        }
-
-        function exportLogs() {
-            const data = logs.map(log => `[${log.timestamp}] [${log.level.toUpperCase()}] ${log.message}`).join('\n');
-            const blob = new Blob([data], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `moi-osint-logs-${Date.now()}.txt`;
-            a.click();
-            URL.revokeObjectURL(url);
-            addLog('Logs exported successfully', 'success');
-        }
-
-        function startCertstream() {
-            const keywords = document.getElementById('certstreamKeywords').value.split(',').map(k => k.trim());
-            const threshold = parseInt(document.getElementById('scoreThreshold').value);
-            
-            if (keywords.length === 0 || keywords[0] === '') {
-                alert('Please enter at least one keyword to monitor');
-                return;
-            }
-            
-            certstreamActive = true;
-            document.getElementById('stopBtn').disabled = false;
-            document.querySelector('[onclick="startCertstream()"]').disabled = true;
-            document.getElementById('systemStatus').textContent = 'Monitoring Active';
-            
-            addLog(`Started CertStream monitoring for keywords: ${keywords.join(', ')}`, 'success');
-            addLog(`Threat score threshold set to: ${threshold}`, 'info');
-            
-            simulateCertstream(keywords, threshold);
-        }
-
-        function stopCertstream() {
-            certstreamActive = false;
-            if (certstreamInterval) {
-                clearInterval(certstreamInterval);
-                certstreamInterval = null;
-            }
-            
-            document.getElementById('stopBtn').disabled = true;
-            document.querySelector('[onclick="startCertstream()"]').disabled = false;
-            document.getElementById('systemStatus').textContent = 'System Active';
-            
-            addLog('Stopped CertStream monitoring', 'warning');
-        }
-
-        function simulateCertstream(keywords, threshold) {
-            const suspiciousDomains = [
-                'demobank-a-secure-login', 'demobank-b-verify-account', 'demobank-c-bank-online',
-                'demobank-d-portal', 'demoair-a-booking', 'moi-gov-portal',
-                'citra-gov-verify', 'kuwait-university-login', 'demotel-a-offers',
-                'demotel-b-bill', 'demotel-c-payment', 'الكويت-بنك',
-                'البنك-التجريبي-د-login', 'وزارة-الداخلية', 'demoenergy-a'
-            ];
-            
-            const tlds = ['.com', '.net', '.org', '.info', '.xyz', '.online', '.site', '.club', '.top'];
-            
-            certstreamInterval = setInterval(() => {
-                if (!certstreamActive) {
-                    clearInterval(certstreamInterval);
-                    return;
-                }
-                
-                const hasMatch = Math.random() > 0.3;
-                
-                if (hasMatch) {
-                    const baseDomain = suspiciousDomains[Math.floor(Math.random() * suspiciousDomains.length)];
-                    const tld = tlds[Math.floor(Math.random() * tlds.length)];
-                    const variation = Math.random() > 0.5 ? '-' + Math.random().toString(36).substring(7) : '';
-                    const domain = baseDomain + variation + tld;
-                    
-                    const score = Math.floor(Math.random() * 50) + 50;
-                    
-                    if (score >= threshold) {
-                        const threat = {
-                            id: Date.now(),
-                            domain: domain,
-                            score: score,
-                            timestamp: new Date().toISOString(),
-                            issuer: 'Let\'s Encrypt',
-                            keywords: keywords.filter(k => domain.toLowerCase().includes(k.toLowerCase())),
-                            status: 'active'
-                        };
-                        
-                        detectedThreats.unshift(threat);
-                        updateDashboard();
-                        displayCertstreamResults();
-                        
-                        const severity = score >= 80 ? 'CRITICAL' : score >= 65 ? 'HIGH' : 'MEDIUM';
-                        const logLevel = score >= 80 ? 'error' : score >= 65 ? 'warning' : 'info';
-                        
-                        addLog(`[${severity}] Suspicious certificate detected: ${domain} (Score: ${score})`, logLevel);
-                    }
-                }
-            }, 3000);
-        }
-
-        function displayCertstreamResults() {
-            const container = document.getElementById('certstreamResults');
-            document.getElementById('certCount').textContent = `${detectedThreats.length} detected`;
-            
-            if (detectedThreats.length === 0) {
-                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><p>No suspicious certificates detected yet. Start monitoring to see results.</p></div>';
-                return;
-            }
-            
-            container.innerHTML = detectedThreats.slice(0, 50).map(threat => {
-                const scoreClass = threat.score >= 80 ? 'score-critical' : threat.score >= 65 ? 'score-high' : 'score-medium';
-                const date = new Date(threat.timestamp);
-                
-                return `
-                    <div class="threat-item">
-                        <div class="threat-header">
-                            <div class="threat-domain">${threat.domain}</div>
-                            <div class="threat-score ${scoreClass}">Score: ${threat.score}</div>
-                        </div>
-                        <div class="threat-details">
-                            <div class="threat-detail-item">
-                                <div class="threat-detail-label">Detected</div>
-                                <div class="threat-detail-value">${date.toLocaleTimeString()}</div>
-                            </div>
-                            <div class="threat-detail-item">
-                                <div class="threat-detail-label">Certificate Issuer</div>
-                                <div class="threat-detail-value">${threat.issuer}</div>
-                            </div>
-                            <div class="threat-detail-item">
-                                <div class="threat-detail-label">Matched Keywords</div>
-                                <div class="threat-detail-value">${threat.keywords.join(', ')}</div>
-                            </div>
-                            <div class="threat-detail-item">
-                                <div class="threat-detail-label">Status</div>
-                                <div class="threat-detail-value">${threat.status}</div>
-                            </div>
-                        </div>
-                        <div class="action-buttons">
-                            <button class="btn btn-secondary btn-small" onclick="investigateThreat(${threat.id})">🔍 Investigate</button>
-                            <button class="btn btn-danger btn-small" onclick="blockThreat(${threat.id})">🚫 Block</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function investigateThreat(id) {
-            const threat = detectedThreats.find(t => t.id === id);
-            if (threat) {
-                addLog(`Investigating threat: ${threat.domain}`, 'info');
-                alert(`Threat Investigation\n\nDomain: ${threat.domain}\nScore: ${threat.score}\nStatus: ${threat.status}\n\nThis would open detailed investigation panel in production system.`);
-            }
-        }
-
-        function blockThreat(id) {
-            const threat = detectedThreats.find(t => t.id === id);
-            if (threat && confirm(`Block domain: ${threat.domain}?`)) {
-                threat.status = 'blocked';
-                displayCertstreamResults();
-                addLog(`Blocked threat: ${threat.domain}`, 'success');
-            }
-        }
-
-        function analyzeDomain() {
-            const domain = document.getElementById('domainInput').value.trim();
-            
-            if (!domain) {
-                alert('Please enter a domain name');
-                return;
-            }
-            
-            addLog(`Analyzing domain: ${domain}`, 'info');
-            
-            const analysis = {
-                domain: domain,
-                registrar: 'GoDaddy LLC',
-                registrationDate: '2023-05-15',
-                expiryDate: '2025-05-15',
-                nameservers: ['ns1.example.com', 'ns2.example.com'],
-                ipAddress: '185.199.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255),
-                country: 'United States',
-                risk: Math.random() > 0.5 ? 'Medium' : 'Low',
-                ssl: Math.random() > 0.3,
-                reputation: Math.floor(Math.random() * 100)
-            };
-            
-            const resultsHtml = `
-                <div class="card-header">
-                    <span class="card-title">Analysis Results: ${domain}</span>
-                </div>
-                <div style="margin-top: 20px;">
-                    <div class="threat-details">
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">IP Address</div>
-                            <div class="threat-detail-value">${analysis.ipAddress}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Country</div>
-                            <div class="threat-detail-value">${analysis.country}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Registrar</div>
-                            <div class="threat-detail-value">${analysis.registrar}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Registration Date</div>
-                            <div class="threat-detail-value">${analysis.registrationDate}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Risk Level</div>
-                            <div class="threat-detail-value">${analysis.risk}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">SSL Certificate</div>
-                            <div class="threat-detail-value">${analysis.ssl ? 'Valid' : 'None'}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Reputation Score</div>
-                            <div class="threat-detail-value">${analysis.reputation}/100</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Expiry Date</div>
-                            <div class="threat-detail-value">${analysis.expiryDate}</div>
-                        </div>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <div class="threat-detail-label">Nameservers</div>
-                        <div style="margin-top: 8px; font-family: var(--font-family-mono); font-size: 13px;">
-                            ${analysis.nameservers.map(ns => `<div style="padding: 4px 0;">${ns}</div>`).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            document.getElementById('domainResults').innerHTML = resultsHtml;
-            addLog(`Domain analysis completed for: ${domain}`, 'success');
-        }
-
-        function analyzeIP() {
-            const ip = document.getElementById('ipInput').value.trim();
-            
-            if (!ip) {
-                alert('Please enter an IP address');
-                return;
-            }
-            
-            addLog(`Analyzing IP address: ${ip}`, 'info');
-            
-            const analysis = {
-                ip: ip,
-                country: 'Kuwait',
-                city: 'Kuwait City',
-                isp: 'Demo Telecom C',
-                asn: 'AS64500',
-                organization: 'Demo Telecom B',
-                type: 'Residential',
-                threat: Math.random() > 0.7,
-                vpn: Math.random() > 0.8,
-                proxy: Math.random() > 0.9,
-                reputation: Math.floor(Math.random() * 100)
-            };
-            
-            const resultsHtml = `
-                <div class="card-header">
-                    <span class="card-title">Analysis Results: ${ip}</span>
-                </div>
-                <div style="margin-top: 20px;">
-                    <div class="threat-details">
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Country</div>
-                            <div class="threat-detail-value">${analysis.country}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">City</div>
-                            <div class="threat-detail-value">${analysis.city}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">ISP</div>
-                            <div class="threat-detail-value">${analysis.isp}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">ASN</div>
-                            <div class="threat-detail-value">${analysis.asn}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Organization</div>
-                            <div class="threat-detail-value">${analysis.organization}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Connection Type</div>
-                            <div class="threat-detail-value">${analysis.type}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">VPN Detection</div>
-                            <div class="threat-detail-value">${analysis.vpn ? 'Yes' : 'No'}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Proxy Detection</div>
-                            <div class="threat-detail-value">${analysis.proxy ? 'Yes' : 'No'}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Threat Status</div>
-                            <div class="threat-detail-value">${analysis.threat ? 'Flagged' : 'Clean'}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Reputation Score</div>
-                            <div class="threat-detail-value">${analysis.reputation}/100</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            document.getElementById('ipResults').innerHTML = resultsHtml;
-            addLog(`IP analysis completed for: ${ip}`, 'success');
-        }
-
-        function analyzeEmail() {
-            const email = document.getElementById('emailInput').value.trim();
-            
-            if (!email || !email.includes('@')) {
-                alert('Please enter a valid email address');
-                return;
-            }
-            
-            addLog(`Analyzing email: ${email}`, 'info');
-            
-            const [username, domain] = email.split('@');
-            
-            const analysis = {
-                email: email,
-                valid: true,
-                disposable: Math.random() > 0.8,
-                freeProvider: ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com'].includes(domain),
-                domain: domain,
-                mxRecords: ['mx1.' + domain, 'mx2.' + domain],
-                spamScore: Math.floor(Math.random() * 100),
-                breaches: Math.floor(Math.random() * 5),
-                reputation: Math.floor(Math.random() * 100),
-                created: '2021-03-10'
-            };
-            
-            const resultsHtml = `
-                <div class="card-header">
-                    <span class="card-title">Analysis Results: ${email}</span>
-                </div>
-                <div style="margin-top: 20px;">
-                    <div class="threat-details">
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Email Valid</div>
-                            <div class="threat-detail-value">${analysis.valid ? 'Yes' : 'No'}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Disposable Email</div>
-                            <div class="threat-detail-value">${analysis.disposable ? 'Yes' : 'No'}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Free Provider</div>
-                            <div class="threat-detail-value">${analysis.freeProvider ? 'Yes' : 'No'}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Domain</div>
-                            <div class="threat-detail-value">${analysis.domain}</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Spam Score</div>
-                            <div class="threat-detail-value">${analysis.spamScore}/100</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Data Breaches</div>
-                            <div class="threat-detail-value">${analysis.breaches} found</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Reputation</div>
-                            <div class="threat-detail-value">${analysis.reputation}/100</div>
-                        </div>
-                        <div class="threat-detail-item">
-                            <div class="threat-detail-label">Account Age</div>
-                            <div class="threat-detail-value">Est. ${analysis.created}</div>
-                        </div>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <div class="threat-detail-label">MX Records</div>
-                        <div style="margin-top: 8px; font-family: var(--font-family-mono); font-size: 13px;">
-                            ${analysis.mxRecords.map(mx => `<div style="padding: 4px 0;">${mx}</div>`).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            document.getElementById('emailResults').innerHTML = resultsHtml;
-            addLog(`Email analysis completed for: ${email}`, 'success');
-        }
-
-        function updateDashboard() {
-            document.getElementById('threatsCount').textContent = detectedThreats.length;
-            document.getElementById('domainsCount').textContent = detectedThreats.length * 3;
-            document.getElementById('phishingCount').textContent = detectedThreats.filter(t => t.score >= 65).length;
-            document.getElementById('criticalCount').textContent = detectedThreats.filter(t => t.score >= 80).length;
-            
-            const recentContainer = document.getElementById('recentThreats');
-            
-            if (detectedThreats.length === 0) {
-                recentContainer.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🛡️</div><p>No threats detected. System monitoring actively.</p></div>';
-                return;
-            }
-            
-            recentContainer.innerHTML = detectedThreats.slice(0, 5).map(threat => {
-                const scoreClass = threat.score >= 80 ? 'score-critical' : threat.score >= 65 ? 'score-high' : 'score-medium';
-                const date = new Date(threat.timestamp);
-                
-                return `
-                    <div class="threat-item">
-                        <div class="threat-header">
-                            <div class="threat-domain">${threat.domain}</div>
-                            <div class="threat-score ${scoreClass}">Score: ${threat.score}</div>
-                        </div>
-                        <div class="threat-details">
-                            <div class="threat-detail-item">
-                                <div class="threat-detail-label">Detected</div>
-                                <div class="threat-detail-value">${date.toLocaleString()}</div>
-                            </div>
-                            <div class="threat-detail-item">
-                                <div class="threat-detail-label">Type</div>
-                                <div class="threat-detail-value">Phishing Attempt</div>
-                            </div>
-                            <div class="threat-detail-item">
-                                <div class="threat-detail-label">Status</div>
-                                <div class="threat-detail-value">${threat.status}</div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        addLog('MOI OSINT Threat Intelligence Platform initialized', 'success');
-        addLog('System ready for operations', 'info');
-        updateDashboard();
-        displayCertstreamResults();
-    </script>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#watch" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ما تراقبه</span><span data-l="en" lang="en" dir="ltr">What to watch for</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب الكلمات التي تبحث عنها وأقل درجة تستحق النظر، ثم اضغط الزر لتصل أسماء جديدة.</span><span data-l="en" lang="en" dir="ltr">Type the words you are after and the lowest score worth keeping, then press the button and more names arrive.</span></p></div>
+      <div class="sq-step" data-at="#names" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الأسماء</span><span data-l="en" lang="en" dir="ltr">The names</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر اسما من القائمة، فهي مرتبة من الأعلى درجة إلى الأقل.</span><span data-l="en" lang="en" dir="ltr">Choose a name. The highest score comes first.</span></p></div>
+      <div class="sq-step" data-at="#trail" hidden><h2><span data-l="ar" lang="ar" dir="rtl">سجلاته الأربعة</span><span data-l="en" lang="en" dir="ltr">Its four records</span></h2><p><span data-l="ar" lang="ar" dir="rtl">افتح الشهادة ثم النطاق ثم العنوان ثم البريد، وعلى كل زر أهم ما في سجله.</span><span data-l="en" lang="en" dir="ltr">Open the certificate, the domain, the address and the mailbox in turn. Each button already shows the main answer.</span></p></div>
+      <div class="sq-step" data-at="#sheet" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الجواب ومصدره</span><span data-l="en" lang="en" dir="ltr">The answer and its source</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اقرأ السؤال ثم الجواب ثم المصدر الذي جاء منه، وتحت الجدول شرح قصير لما تعنيه الأجوبة.</span><span data-l="en" lang="en" dir="ltr">Read the question, the answer and the source it came from. Under the table is how an analyst would read it.</span></p></div>
+      <div class="sq-step" data-at="#log" hidden><h2><span data-l="ar" lang="ar" dir="rtl">سجل الزيارة</span><span data-l="en" lang="en" dir="ltr">The log</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل ما فعلته مكتوب هنا بوقته، ولك أن تحفظه في ملف.</span><span data-l="en" lang="en" dir="ltr">Everything you did is here with its time, and you can save it to a file.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="osint-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
-
